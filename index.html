@@ -126,6 +126,11 @@ section{display:grid;gap:28px}
 .card .go{text-decoration:none}
 .card .go:hover{text-decoration:underline}
 .card:hover .poster{filter:saturate(1.2)}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#111 center/cover no-repeat}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;transition:background .2s}
+.yt:hover .play{background:rgba(0,0,0,.75)}
+.yt .play::before{content:"";margin-left:5px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .poster{aspect-ratio:4/5;max-width:100%;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;transition:filter .2s}
 .poster.p1{background:radial-gradient(120% 90% at 20% 10%,#7a5cff 0%,transparent 60%),radial-gradient(90% 80% at 90% 90%,#ff5c8a 0%,transparent 55%),#1a1530}
 .poster.p2{background:radial-gradient(110% 80% at 85% 15%,#ffb347 0%,transparent 55%),radial-gradient(100% 90% at 10% 95%,#2bb39b 0%,transparent 55%),#191612}
@@ -305,13 +310,13 @@ footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-betw
         <video src="clip-vitsyk.mp4" poster="clip-vitsyk.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:16/9"></video>
         <figcaption class="card-body"><h3 data-uk="Міша Скорпіон × Віцик · кліп" data-ru="Миша Скорпион × Вицик · клип">Misha Skorpion × Vitsyk · music video</h3><div class="tags"><span class="tag" data-uk="композитинг" data-ru="композитинг">compositing</span><span class="tag">VFX</span></div><a class="go" href="https://www.instagram.com/reel/DG2ojnmKz0V/" target="_blank" rel="noopener" data-uk="Відкрити в Instagram ↗" data-ru="Открыть в Instagram ↗">Watch on Instagram ↗</a></figcaption>
       </figure>
-      <figure class="card">
-        <a class="poster p1" href="https://www.instagram.com/p/Dgc-u4ujmYG/?img_index=1" target="_blank" rel="noopener" style="aspect-ratio:1/1;text-decoration:none" aria-label="KYIVSTONER, Alleys, music video on Instagram">
-          <span class="top"><span>KYIVSTONER</span><span>Instagram</span></span>
-          <span class="play" aria-hidden="true"></span>
-          <span class="pt">Аллеи</span>
-        </a>
-        <figcaption class="card-body"><h3 data-uk="KYIVSTONER · «Аллеи» · кліп" data-ru="KYIVSTONER · «Аллеи» · клип">KYIVSTONER · "Alleys" · music video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: AI-артист, ротоскопінг" data-ru="Моя роль: AI-артист, ротоскопинг">My role: AI artist, rotoscoping</p><div class="tags"><span class="tag" data-uk="AI-артист" data-ru="AI-артист">AI artist</span><span class="tag" data-uk="ротоскопінг" data-ru="ротоскопинг">rotoscoping</span></div><a class="go" href="https://www.instagram.com/p/Dgc-u4ujmYG/?img_index=1" target="_blank" rel="noopener" data-uk="Відкрити в Instagram ↗" data-ru="Открыть в Instagram ↗">Watch on Instagram ↗</a></figcaption>
+      <figure class="card wide">
+        <button type="button" class="yt" data-id="1m0FfbCV7EQ" aria-label="Play: KYIVSTONER · "Alleys" · music video"><span class="play" aria-hidden="true"></span></button>
+        <figcaption class="card-body"><h3 data-uk="KYIVSTONER · «Аллеи» · кліп" data-ru="KYIVSTONER · «Аллеи» · клип">KYIVSTONER · "Alleys" · music video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: AI-артист, ротоскопінг" data-ru="Моя роль: AI-артист, ротоскопинг">My role: AI artist, rotoscoping</p><div class="tags"><span class="tag" data-uk="AI-артист" data-ru="AI-артист">AI artist</span><span class="tag" data-uk="ротоскопінг" data-ru="ротоскопинг">rotoscoping</span></div><a class="go" href="https://www.youtube.com/watch?v=1m0FfbCV7EQ" target="_blank" rel="noopener" data-uk="Відкрити на YouTube ↗" data-ru="Открыть на YouTube ↗">Watch on YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="card wide">
+        <button type="button" class="yt" data-id="RbL6soe3eRE" aria-label="Play: VASY · "FLEX" · official music video"><span class="play" aria-hidden="true"></span></button>
+        <figcaption class="card-body"><h3 data-uk="VASY · «FLEX» · офіційний кліп" data-ru="VASY · «FLEX» · официальный клип">VASY · "FLEX" · official music video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: AI-артист, композитинг" data-ru="Моя роль: AI-артист, композитинг">My role: AI artist, compositing</p><div class="tags"><span class="tag" data-uk="AI-артист" data-ru="AI-артист">AI artist</span><span class="tag" data-uk="композитинг" data-ru="композитинг">compositing</span></div><a class="go" href="https://www.youtube.com/watch?v=RbL6soe3eRE" target="_blank" rel="noopener" data-uk="Відкрити на YouTube ↗" data-ru="Открыть на YouTube ↗">Watch on YouTube ↗</a></figcaption>
       </figure>
       <figure class="card">
         <video src="clip-riad.mp4" poster="clip-riad.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:1/1"></video>
@@ -439,6 +444,21 @@ footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-betw
     var t=document.getElementById('email').textContent, out=document.getElementById('copied');
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent=MSG[lang].sel}
     try{navigator.clipboard.writeText(t).then(function(){out.textContent=MSG[lang].ok},sel)}catch(e){sel()}
+  });
+})();
+</script>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('.yt[data-id]'),function(b){
+    var id=b.getAttribute('data-id'),u='https://i.ytimg.com/vi/'+id+'/';
+    var img=new Image();img.onload=function(){b.style.backgroundImage='url('+(img.naturalWidth>400?u+'maxresdefault.jpg':u+'hqdefault.jpg')+')'};
+    img.onerror=function(){b.style.backgroundImage='url('+u+'hqdefault.jpg)'};img.src=u+'maxresdefault.jpg';
+    b.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');
+      b.innerHTML='';b.appendChild(f);b.style.cursor='default';
+    },{once:true});
   });
 })();
 </script>
