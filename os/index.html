@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maksym Oliinyk · Video Editor (desktop)</title>
+<meta name="description" content="Video editor from Kyiv. Desktop-style portfolio: music videos, promos, prices, contact.">
+<meta property="og:title" content="Maksym Oliinyk · Video Editor">
+<meta property="og:image" content="../clip-vitsyk.jpg">
+<style>
+:root{--ink:#1b1d24;--mut:#5b6070;--acc:#4f4fd0;--glass:rgba(255,255,255,.62);--line:rgba(20,22,30,.12);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 -apple-system,"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);background:#efe6f5 url(wallpaper.jpg) center/cover no-repeat fixed;overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* menu bar */
+.menubar{position:fixed;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:.5px solid var(--line);z-index:9000;font-size:13px}
+.menubar b{font-weight:600}
+.menubar .l,.menubar .r{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;gap:2px;background:rgba(0,0,0,.06);border-radius:8px;padding:2px}
+.lang button{border:0;background:transparent;padding:2px 9px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500}
+.lang button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.hint{color:var(--mut)}
+
+/* desktop icons */
+.desk{position:fixed;top:34px;left:0;bottom:0;width:100%;padding:28px 34px 120px;display:flex;flex-direction:column;gap:26px;align-items:flex-start;overflow:auto;pointer-events:none}
+.grp{pointer-events:auto}
+.grp h2{margin:0 0 6px 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:#3b3f55;display:flex;align-items:center;gap:7px}
+.grp h2 i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:11px;letter-spacing:0}
+.row{display:flex;gap:6px}
+.ic{width:104px;padding:8px 4px 6px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;border-radius:10px;transition:transform .18s var(--ease)}
+.ic:hover,.ic:focus-visible{transform:scale(1.1);background:rgba(255,255,255,.45)}
+.ic .g{width:64px;height:54px;position:relative;display:grid;place-items:center}
+.ic .t{font-size:12.5px;line-height:1.25;font-weight:500;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.ic .t small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.folder{width:62px;height:48px;border-radius:6px 6px 8px 8px;background:linear-gradient(#7cb8f5,#5aa0ea);position:relative;box-shadow:0 2px 5px rgba(40,70,120,.3)}
+.folder::before{content:"";position:absolute;left:0;top:-7px;width:26px;height:10px;border-radius:5px 5px 0 0;background:#7cb8f5}
+.file{width:44px;height:56px;border-radius:5px;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);position:relative}
+.file::before{content:"";position:absolute;left:8px;right:8px;top:12px;height:2px;background:#c9cdd8;box-shadow:0 7px 0 #c9cdd8,0 14px 0 #c9cdd8,0 21px 0 #c9cdd8}
+.file.cta{background:#fff7d6}
+.badge{position:absolute;right:-6px;top:-6px;background:#e0443a;color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;font-weight:600}
+
+/* dock */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;padding:8px 12px;background:rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px;box-shadow:0 6px 24px rgba(40,30,70,.18);z-index:8500}
+.dock button,.dock a{width:50px;height:50px;border-radius:13px;border:0;display:grid;place-items:center;font-size:26px;cursor:pointer;text-decoration:none;position:relative;transition:transform .18s var(--ease)}
+.dock button:hover,.dock a:hover,.dock button:focus-visible{transform:translateY(-6px) scale(1.12)}
+.dock .sep{width:1px;background:rgba(0,0,0,.15);margin:4px 0}
+.dock [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:62px;left:50%;transform:translateX(-50%);background:rgba(30,30,40,.88);color:#fff;font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap}
+
+/* windows */
+.win{position:fixed;width:min(760px,94vw);max-height:78vh;display:flex;flex-direction:column;background:rgba(252,252,254,.96);border-radius:12px;box-shadow:0 18px 60px rgba(30,25,60,.35),0 0 0 .5px rgba(0,0,0,.18);overflow:hidden;opacity:0;transform:scale(.3);transition:transform 330ms var(--ease),opacity 330ms var(--ease)}
+.win.on{opacity:1;transform:none}
+.win.small{width:min(460px,94vw)}
+.tb{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(#f3f3f6,#e7e7ec);border-bottom:.5px solid var(--line);cursor:grab;touch-action:none;user-select:none}
+.tb:active{cursor:grabbing}
+.tl{display:flex;gap:8px}
+.tl button{width:13px;height:13px;border-radius:50%;border:.5px solid rgba(0,0,0,.2);padding:0;cursor:pointer}
+.tl .r{background:#ff5f57}.tl .y{background:#febc2e}.tl .gr{background:#28c840}
+.tb .ttl{flex:1;text-align:center;font-size:13px;font-weight:600;margin-right:50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{overflow:auto;padding:16px 18px 20px;-webkit-overflow-scrolling:touch}
+.body h3{margin:0 0 4px;font-size:20px}
+.body p{margin:0 0 12px}
+.lead{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{margin:0;background:#fff;border:.5px solid var(--line);border-radius:10px;overflow:hidden}
+.card video,.card .yt{display:block;width:100%;background:#111;aspect-ratio:16/9;object-fit:cover}
+.card.v video{aspect-ratio:9/16}.card.sq video{aspect-ratio:1/1}.card.p video{aspect-ratio:4/5}
+.card figcaption{padding:10px 12px 12px;font-size:13.5px}
+.card figcaption b{display:block;font-size:14.5px;margin-bottom:2px}
+.card .role{color:var(--mut);font-size:13px}
+.card .go{display:inline-block;margin-top:6px;font-size:13px}
+.yt{border:0;padding:0;cursor:pointer;position:relative;background-size:cover;background-position:center}
+.yt::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 7l9 5-9 5z'/%3E%3C/svg%3E") center/32px no-repeat}
+.yt.pl::after{display:none}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.plist{border:.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.pr{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-top:.5px solid var(--line)}
+.pr:first-child{border-top:0}
+.pr b{display:block}
+.pr span.d{color:var(--mut);font-size:13px}
+.pr .p{font:500 14px ui-monospace,Menlo,monospace;white-space:nowrap;text-align:right}
+.note{margin-top:12px;font-size:13px;color:var(--mut)}
+.free{margin-top:12px;padding:12px 14px;border-radius:10px;background:#fff3d6;border:.5px dashed #d9a63c;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.btn{display:inline-block;border:.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:9px;cursor:pointer;text-decoration:none;color:var(--ink);font-weight:500}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.mailrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mailrow code{background:#f0f0f5;padding:7px 10px;border-radius:8px;font-size:14px}
+.copied{font-size:13px;color:#14907d}
+
+/* mobile: icons in a scrolling list, windows become sheets */
+@media (max-width:720px){
+  .hint{display:none}
+  .desk{padding:16px 12px 104px;gap:18px;pointer-events:auto}
+  .grp{width:100%;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px;padding:10px 8px 6px}
+  .row{flex-wrap:wrap}
+  .ic{width:calc(33.3% - 4px)}
+  .dock{gap:6px;padding:7px 9px}
+  .dock button,.dock a{width:44px;height:44px;font-size:23px}
+  .dock [data-tip]:hover::after{display:none}
+  .win,.win.small{left:0!important;top:34px!important;right:0;width:100%;max-height:none;height:calc(100% - 34px);border-radius:16px 16px 0 0;transform:translateY(100%);opacity:1}
+  .win.on{transform:none}
+  .body{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){.win,.ic,.dock button,.dock a{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="menubar">
+  <div class="l"><b>Maksym.os</b><span class="hint" data-uk="Відкривай папки, як на комп'ютері" data-ru="Открывай папки, как на компьютере">Open folders like on a computer</span></div>
+  <div class="r">
+    <a href=".." style="font-size:12px;color:var(--ink)" data-uk="Звичайна версія" data-ru="Обычная версия">Classic version</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="uk">UK</button><button type="button" data-set-lang="ru">RU</button>
+    </div>
+    <span id="clock" class="hint"></span>
+  </div>
+</div>
+
+<main class="desk" id="desk">
+  <section class="grp" aria-labelledby="g1">
+    <h2 id="g1"><i>1</i><span data-uk="Дивись роботи" data-ru="Смотри работы">Watch my work</span></h2>
+    <div class="row">
+      <button class="ic" data-open="w-music"><span class="g"><span class="folder"></span></span><span class="t"><span data-uk="Музичні кліпи" data-ru="Музыкальные клипы">Music videos</span><small>6</small></span></button>
+      <button class="ic" data-open="w-ads"><span class="g"><span class="folder"></span></span><span class="t"><span data-uk="Реклама та анонси" data-ru="Реклама и анонсы">Ads and promos</span><small>4</small></span></button>
+    </div>
+  </section>
+  <section class="grp" aria-labelledby="g2">
+    <h2 id="g2"><i>2</i><span data-uk="Дізнайся ціни" data-ru="Узнай цены">See prices</span></h2>
+    <div class="row">
+      <button class="ic" data-open="w-prices"><span class="g"><span class="file"></span></span><span class="t"><span data-uk="Ціни.txt" data-ru="Цены.txt">Prices.txt</span><small data-uk="від $15" data-ru="от $15">from $15</small></span></button>
+      <button class="ic" data-open="w-test"><span class="g"><span class="file cta"></span></span><span class="t"><span data-uk="Тест-ролик.txt" data-ru="Тест-ролик.txt">Test short.txt</span><small data-uk="для нових клієнтів" data-ru="для новых клиентов">for new clients</small></span></button>
+    </div>
+  </section>
+  <section class="grp" aria-labelledby="g3">
+    <h2 id="g3"><i>3</i><span data-uk="Напиши мені" data-ru="Напиши мне">Get in touch</span></h2>
+    <div class="row">
+      <button class="ic" data-open="w-contact"><span class="g"><span class="file cta"></span></span><span class="t"><span data-uk="Контакти.txt" data-ru="Контакты.txt">Contact.txt</span><small data-uk="відповідаю за добу" data-ru="отвечаю за сутки">reply within a day</small></span></button>
+      <button class="ic" data-open="w-about"><span class="g"><span class="file"></span></span><span class="t"><span data-uk="Про мене.txt" data-ru="Обо мне.txt">About me.txt</span></span></button>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Dock">
+  <button type="button" data-open="w-music" data-tip="Music videos" aria-label="Music videos" style="background:#ffe1ea">🎬</button>
+  <button type="button" data-open="w-ads" data-tip="Ads and promos" aria-label="Ads and promos" style="background:#e3e0ff">📣</button>
+  <span class="sep"></span>
+  <button type="button" data-open="w-prices" data-tip="Prices" aria-label="Prices" style="background:#dff5e6">💲</button>
+  <button type="button" data-open="w-about" data-tip="About me" aria-label="About me" style="background:#fff0d2">👤</button>
+  <span class="sep"></span>
+  <button type="button" data-open="w-contact" data-tip="Contact" aria-label="Contact" style="background:#dcecff">✉️</button>
+  <button type="button" data-open="w-start" data-tip="Help" aria-label="Help" style="background:#fff">❓</button>
+</nav>
+
+<!-- windows -->
+<section class="win small" id="w-start" role="dialog" aria-labelledby="t-start" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-start" data-uk="Почни тут" data-ru="Начни здесь">Start here</div></div>
+  <div class="body">
+    <h3 data-uk="Привіт, я Максим" data-ru="Привет, я Максим">Hi, I'm Maksym</h3>
+    <p class="lead" data-uk="Відеомонтажер із Києва. Тут усе влаштовано як робочий стіл. Три кроки:" data-ru="Видеомонтажёр из Киева. Тут всё устроено как рабочий стол. Три шага:">Video editor from Kyiv. This site works like a desktop. Three steps:</p>
+    <ol class="steps">
+      <li><i>1</i><div><b data-uk="Дивись роботи" data-ru="Смотри работы">Watch my work</b><br><span data-uk="Папки «Музичні кліпи» та «Реклама та анонси»." data-ru="Папки «Музыкальные клипы» и «Реклама и анонсы».">The Music videos and Ads and promos folders.</span></div></li>
+      <li><i>2</i><div><b data-uk="Дізнайся ціни" data-ru="Узнай цены">See prices</b><br><span data-uk="Файл «Ціни», а ще безкоштовний тест-ролик." data-ru="Файл «Цены», а ещё бесплатный тест-ролик.">The Prices file, plus a free test short.</span></div></li>
+      <li><i>3</i><div><b data-uk="Напиши мені" data-ru="Напиши мне">Get in touch</b><br><span data-uk="Файл «Контакти». Відповідаю протягом доби." data-ru="Файл «Контакты». Отвечаю в течение суток.">The Contact file. I reply within a day.</span></div></li>
+    </ol>
+    <p class="note" data-uk="Вікна можна тягнути за заголовок, закривати червоною кнопкою або клавішею Esc." data-ru="Окна можно тянуть за заголовок, закрывать красной кнопкой или клавишей Esc.">Drag windows by the title bar, close them with the red button or Esc.</p>
+  </div>
+</section>
+
+<section class="win" id="w-music" role="dialog" aria-labelledby="t-music" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-music" data-uk="Музичні кліпи" data-ru="Музыкальные клипы">Music videos</div></div>
+  <div class="body"><div class="grid">
+    <figure class="card"><video data-src="../clip-vitsyk.mp4" poster="../clip-vitsyk.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="Міша Скорпіон × Віцик" data-ru="Миша Скорпион × Вицик">Misha Skorpion × Vitsyk</b><span class="role" data-uk="композитинг, VFX" data-ru="композитинг, VFX">compositing, VFX</span><br><a class="go" href="https://www.instagram.com/reel/DG2ojnmKz0V/" target="_blank" rel="noopener" data-uk="В Instagram ↗" data-ru="В Instagram ↗">Instagram ↗</a></figcaption></figure>
+    <figure class="card"><button type="button" class="yt" data-id="1m0FfbCV7EQ" aria-label="Play KYIVSTONER Alleys"></button><figcaption><b data-uk="KYIVSTONER · «Аллеи»" data-ru="KYIVSTONER · «Аллеи»">KYIVSTONER · "Alleys"</b><span class="role" data-uk="AI-артист, ротоскопінг" data-ru="AI-артист, ротоскопинг">AI artist, rotoscoping</span><br><a class="go" href="https://www.youtube.com/watch?v=1m0FfbCV7EQ" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>
+    <figure class="card"><button type="button" class="yt" data-id="RbL6soe3eRE" aria-label="Play VASY FLEX"></button><figcaption><b>VASY · "FLEX"</b><span class="role" data-uk="AI-артист, композитинг" data-ru="AI-артист, композитинг">AI artist, compositing</span><br><a class="go" href="https://www.youtube.com/watch?v=RbL6soe3eRE" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>
+    <figure class="card"><button type="button" class="yt" data-id="bMmYW1OAEsw" aria-label="Play Edvan Iz-za nee"></button><figcaption><b data-uk="Edvan, Andro · «Из-за неё»" data-ru="Edvan, Andro · «Из-за неё»">Edvan, Andro · "Iz-za nee"</b><span class="role" data-uk="монтаж, субтитри" data-ru="монтаж, субтитры">editing, subtitles</span><br><a class="go" href="https://www.youtube.com/watch?v=bMmYW1OAEsw" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>
+    <figure class="card"><button type="button" class="yt" data-id="NRpsUBPulbY" aria-label="Play Edvan Ty li"></button><figcaption><b data-uk="Edvan · «Ты ли?»" data-ru="Edvan · «Ты ли?»">Edvan · "Ty li?"</b><span class="role" data-uk="монтаж, субтитри" data-ru="монтаж, субтитры">editing, subtitles</span><br><a class="go" href="https://www.youtube.com/watch?v=NRpsUBPulbY" target="_blank" rel="noopener">YouTube ↗</a></figcaption></figure>
+    <figure class="card sq"><video data-src="../clip-riad.mp4" poster="../clip-riad.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="Riad · кліп" data-ru="Riad · клип">Riad · music video</b><span class="role" data-uk="стилізація, композитинг" data-ru="стилизация, композитинг">stylization, compositing</span><br><a class="go" href="https://www.instagram.com/p/DJ1HPKqqQRH/" target="_blank" rel="noopener">Instagram ↗</a></figcaption></figure>
+    <figure class="card sq"><video data-src="../clip-kalush.mp4" poster="../clip-kalush.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="KALUSH × Харфанг" data-ru="KALUSH × Харфанг">KALUSH × Kharfang</b><span class="role" data-uk="ретро-гейм стилізація, моушн" data-ru="ретро-гейм стилизация, моушн">retro game look, motion</span><br><a class="go" href="https://www.instagram.com/reel/DJ1HkF7PVjq/" target="_blank" rel="noopener">Instagram ↗</a></figcaption></figure>
+  </div></div>
+</section>
+
+<section class="win" id="w-ads" role="dialog" aria-labelledby="t-ads" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-ads" data-uk="Реклама та анонси" data-ru="Реклама и анонсы">Ads and promos</div></div>
+  <div class="body">
+    <h3 data-uk="Концертні анонси · Вʼява, Київ" data-ru="Концертные анонсы · Вʼява, Киев">Concert promos · Vyava, Kyiv</h3>
+    <p class="lead" data-uk="Моушн, типографіка, звук. Дата і місце читаються з першого кадру." data-ru="Моушн, типографика, звук. Дата и место читаются с первого кадра.">Motion, typography, sound. Date and place read from the first frame.</p>
+    <div class="grid">
+      <figure class="card p"><video data-src="../vyava-1.mp4" poster="../vyava-1.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="Ірина Білик · сольний концерт" data-ru="Ирина Билык · сольный концерт">Iryna Bilyk · solo concert</b></figcaption></figure>
+      <figure class="card p"><video data-src="../vyava-2.mp4" poster="../vyava-2.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="«Так а що ти?» · пре-паті" data-ru="«Так а що ти?» · пре-пати">"Tak a shcho ty?" · pre-party</b></figcaption></figure>
+    </div>
+    <h3 style="margin-top:22px">SaaS Navigator · VSL</h3>
+    <p class="lead" data-uk="Моушн-графіка у відеопрезентації продукту. З субтитрами і без." data-ru="Моушн-графика в видеопрезентации продукта. С субтитрами и без.">Motion graphics in a product sales video. With and without subtitles.</p>
+    <div class="grid">
+      <figure class="card v"><video data-src="../saas-vsl-subs.mp4" poster="../saas-vsl-subs.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="З субтитрами" data-ru="С субтитрами">With subtitles</b></figcaption></figure>
+      <figure class="card v"><video data-src="../saas-vsl-clean.mp4" poster="../saas-vsl-clean.jpg" muted loop playsinline controls preload="none"></video><figcaption><b data-uk="Без субтитрів" data-ru="Без субтитров">Clean</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="win small" id="w-prices" role="dialog" aria-labelledby="t-prices" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-prices" data-uk="Ціни.txt" data-ru="Цены.txt">Prices.txt</div></div>
+  <div class="body">
+    <div class="plist">
+      <div class="pr"><div><b data-uk="Рілс / TikTok / Shorts" data-ru="Рилс / TikTok / Shorts">Reels / TikTok / Shorts</b><span class="d" data-uk="до 60 секунд" data-ru="до 60 секунд">up to 60 seconds</span></div><span class="p" data-uk="від 1 300 ₴" data-ru="от 1 300 ₴">from $30</span></div>
+      <div class="pr"><div><b data-uk="Пакет із 10 рілс" data-ru="Пакет из 10 рилс">Pack of 10 shorts</b><span class="d" data-uk="$27 за ролик замість $30" data-ru="$27 за ролик вместо $30">$27 per video instead of $30</span></div><span class="p" data-uk="11 500 ₴" data-ru="11 500 ₴">$270</span></div>
+      <div class="pr"><div><b data-uk="Підкаст-кліпи" data-ru="Подкаст-клипы">Podcast clips</b><span class="d" data-uk="пакет із 10 за $130" data-ru="пакет из 10 за $130">pack of 10 for $130</span></div><span class="p" data-uk="650 ₴ за кліп" data-ru="650 ₴ за клип">$15 per clip</span></div>
+      <div class="pr"><div><b data-uk="Монтаж YouTube-відео" data-ru="Монтаж YouTube-видео">YouTube video editing</b><span class="d" data-uk="за хвилину готового відео" data-ru="за минуту готового видео">per minute of finished video</span></div><span class="p" data-uk="420 ₴ за хв" data-ru="420 ₴ за мин">$10 per minute</span></div>
+      <div class="pr"><div><b data-uk="Моушн-графіка" data-ru="Моушн-графика">Motion graphics</b><span class="d" data-uk="великі проєкти за кошторисом" data-ru="большие проекты по смете">bigger projects by estimate</span></div><span class="p" data-uk="від 3 400 ₴" data-ru="от 3 400 ₴">from $80</span></div>
+      <div class="pr"><div><b data-uk="AI-відео" data-ru="AI-видео">AI video</b><span class="d" data-uk="пакет із 5 за $200" data-ru="пакет из 5 за $200">pack of 5 for $200</span></div><span class="p" data-uk="2 100 ₴ за відео" data-ru="2 100 ₴ за видео">$50 per video</span></div>
+      <div class="pr"><div><b data-uk="Музичні кліпи" data-ru="Музыкальные клипы">Music videos</b><span class="d" data-uk="остаточна ціна за кошторисом" data-ru="итоговая цена по смете">final price by estimate</span></div><span class="p" data-uk="від 12 000 ₴" data-ru="от 12 000 ₴">from $300</span></div>
+    </div>
+    <p class="note" data-uk="Субтитри, музика, саунд-дизайн і 2 правки входять у ціну." data-ru="Субтитры, музыка, саунд-дизайн и 2 правки входят в цену.">Captions, music, sound design and 2 rounds of revisions are included.</p>
+    <p><button class="btn pri" data-open="w-contact" data-uk="Замовити" data-ru="Заказать">Order</button></p>
+  </div>
+</section>
+
+<section class="win small" id="w-test" role="dialog" aria-labelledby="t-test" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-test" data-uk="Тест-ролик.txt" data-ru="Тест-ролик.txt">Test short.txt</div></div>
+  <div class="body">
+    <h3 data-uk="Тест-ролик для нових клієнтів" data-ru="Тест-ролик для новых клиентов">A test short for new clients</h3>
+    <p data-uk="Надішліть матеріал, і я змонтую один короткий ролик. Якщо сподобається, працюємо далі за звичайною ціною." data-ru="Пришлите материал, и я смонтирую один короткий ролик. Если понравится, работаем дальше по обычной цене.">Send me footage and I'll cut one short video. If you like it, we keep going at the regular rate.</p>
+    <div class="free"><b data-uk="Тест" data-ru="Тест">Test</b><b data-uk="250 ₴" data-ru="250 ₴">free</b></div>
+    <p style="margin-top:14px"><button class="btn pri" data-open="w-contact" data-uk="Замовити тест" data-ru="Заказать тест">Order a test</button></p>
+  </div>
+</section>
+
+<section class="win small" id="w-contact" role="dialog" aria-labelledby="t-contact" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-contact" data-uk="Контакти.txt" data-ru="Контакты.txt">Contact.txt</div></div>
+  <div class="body">
+    <h3 data-uk="Є відео, яке треба змонтувати?" data-ru="Есть видео, которое нужно смонтировать?">Got a video that needs editing?</h3>
+    <p data-uk="Напишіть на пошту. Відповідаю протягом доби. Є зарядна станція, тож відключення світла на терміни не впливають." data-ru="Напишите на почту. Отвечаю в течение суток. Есть зарядная станция, так что отключения света на сроки не влияют.">Email me. I reply within a day. I have a backup power station, so blackouts don't affect deadlines.</p>
+    <div class="mailrow"><code id="email">avoladevfx@zohomail.eu</code>
+      <button class="btn" id="copy" type="button" data-uk="Скопіювати" data-ru="Скопировать">Copy</button>
+      <a class="btn pri" href="mailto:avoladevfx@zohomail.eu" data-uk="Написати" data-ru="Написать">Email me</a></div>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="win small" id="w-about" role="dialog" aria-labelledby="t-about" hidden>
+  <div class="tb"><div class="tl"><button class="r" aria-label="Close"></button><button class="y" aria-label="Close"></button><button class="gr" aria-label="Close"></button></div><div class="ttl" id="t-about" data-uk="Про мене.txt" data-ru="Обо мне.txt">About me.txt</div></div>
+  <div class="body">
+    <h3>Maksym Oliinyk</h3>
+    <p data-uk="Мені 18, монтую з 2016-го, а комерційно працюю з 2023-го: блогери, музиканти, бренди, концертні майданчики. З 2017-го пишу музику, тому <b>ритм, звук і темп</b> для мене головні інструменти, а не фон." data-ru="Мне 18, монтирую с 2016 года, а коммерчески работаю с 2023-го: блогеры, музыканты, бренды, концертные площадки. С 2017-го пишу музыку, поэтому <b>ритм, звук и темп</b> для меня главные инструменты, а не фон.">I'm 18, I've been editing since 2016 and working commercially since 2023: creators, musicians, brands, concert venues. I've written music since 2017, so <b>rhythm, sound and pacing</b> are my main tools, not an afterthought.</p>
+    <p class="note" data-uk="Київ, Україна" data-ru="Киев, Украина">Kyiv, Ukraine</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  /* language */
+  var cur='en';
+  $$('[data-uk]').forEach(function(e){e.setAttribute('data-en',e.innerHTML)});
+  var MSG={en:{ok:'Copied.',sel:'Address selected, copy it manually.'},uk:{ok:'Скопійовано.',sel:'Адресу виділено, скопіюйте її вручну.'},ru:{ok:'Скопировано.',sel:'Адрес выделен, скопируйте его вручную.'}};
+  var TIT={en:'Maksym Oliinyk · Video Editor (desktop)',uk:'Максим Олійник · монтаж (десктоп)',ru:'Максим Олейник · монтаж (десктоп)'};
+  var TIPS={en:{'w-music':'Music videos','w-ads':'Ads and promos','w-prices':'Prices','w-about':'About me','w-contact':'Contact','w-start':'Help'},uk:{'w-music':'Музичні кліпи','w-ads':'Реклама та анонси','w-prices':'Ціни','w-about':'Про мене','w-contact':'Контакти','w-start':'Допомога'},ru:{'w-music':'Музыкальные клипы','w-ads':'Реклама и анонсы','w-prices':'Цены','w-about':'Обо мне','w-contact':'Контакты','w-start':'Помощь'}};
+  function setLang(l){
+    cur=l;document.documentElement.lang=l;
+    $$('[data-uk]').forEach(function(e){e.innerHTML=l==='en'?e.getAttribute('data-en'):e.getAttribute('data-'+l)||e.getAttribute('data-en')});
+    $$('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===l)});
+    $$('.dock [data-open]').forEach(function(b){var t=TIPS[l][b.getAttribute('data-open')];b.setAttribute('data-tip',t);b.setAttribute('aria-label',t)});
+    document.title=TIT[l];
+    try{localStorage.setItem('os-lang',l)}catch(e){}
+  }
+  $$('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
+  var q=(location.search.match(/lang=(en|uk|ru)/)||[])[1],saved;try{saved=localStorage.getItem('os-lang')}catch(e){}
+  var nl=(navigator.language||'en').toLowerCase();
+  setLang(q||saved||(nl.indexOf('uk')===0?'uk':nl.indexOf('ru')===0?'ru':'en'));
+
+  /* clock */
+  function tick(){var d=new Date();$('#clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+  tick();setInterval(tick,30000);
+
+  /* windows */
+  var z=100,openN=0,mobile=function(){return matchMedia('(max-width:720px)').matches};
+  function raise(w){w.style.zIndex=++z}
+  function openWin(id,from){
+    var w=document.getElementById(id);if(!w)return;
+    if(!w.hidden&&w.classList.contains('on')){raise(w);return}
+    w.hidden=false;
+    if(!mobile()){
+      var W=w.offsetWidth,H=Math.min(w.offsetHeight,innerHeight*.78),k=(openN++%6)*26;
+      var x=Math.max(10,Math.min(innerWidth-W-10,innerWidth*.28+k)),y=Math.max(44,Math.min(innerHeight-H-100,70+k));
+      w.style.left=x+'px';w.style.top=y+'px';
+      if(from){var r=from.getBoundingClientRect();w.style.transformOrigin=(r.left+r.width/2-x)+'px '+(r.top+r.height/2-y)+'px'}
+    }
+    raise(w);
+    w.getBoundingClientRect();
+    requestAnimationFrame(function(){w.classList.add('on')});
+    $$('video[data-src]',w).forEach(function(v){if(!v.src){v.src=v.getAttribute('data-src')}});
+    $$('.yt',w).forEach(thumb);
+  }
+  function closeWin(w){
+    w.classList.remove('on');
+    $$('video',w).forEach(function(v){v.pause()});
+    $$('.yt iframe',w).forEach(function(f){var b=f.parentNode;b.removeChild(f);b.classList.remove('pl')});
+    setTimeout(function(){if(!w.classList.contains('on'))w.hidden=true},340);
+  }
+  $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){openWin(b.getAttribute('data-open'),b)})});
+  $$('.win').forEach(function(w){
+    w.addEventListener('pointerdown',function(){raise(w)});
+    $$('.tl button',w).forEach(function(b){b.addEventListener('click',function(){closeWin(w)})});
+    var tb=$('.tb',w),sx,sy,ox,oy,drag=false;
+    tb.addEventListener('pointerdown',function(e){if(mobile()||e.target.closest('.tl'))return;drag=true;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;tb.setPointerCapture(e.pointerId)});
+    tb.addEventListener('pointermove',function(e){if(!drag)return;w.style.left=Math.max(-200,Math.min(innerWidth-120,ox+e.clientX-sx))+'px';w.style.top=Math.max(34,Math.min(innerHeight-60,oy+e.clientY-sy))+'px'});
+    tb.addEventListener('pointerup',function(){drag=false});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var top=null,tz=-1;$$('.win.on').forEach(function(w){var zz=+w.style.zIndex||0;if(zz>tz){tz=zz;top=w}});
+    if(top)closeWin(top);
+  });
+
+  /* youtube click to play */
+  function thumb(b){
+    if(b.dataset.ready)return;b.dataset.ready=1;
+    var id=b.getAttribute('data-id'),img=new Image();
+    img.onload=function(){b.style.backgroundImage='url('+img.src+')'};
+    img.onerror=function(){b.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)'};
+    img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+    b.addEventListener('click',function(){
+      if($('iframe',b))return;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='YouTube';
+      b.appendChild(f);b.classList.add('pl');
+    });
+  }
+
+  /* copy email */
+  $('#copy').addEventListener('click',function(){
+    var t=$('#email').textContent,out=$('#copied');
+    function ok(){out.textContent=MSG[cur].ok}
+    function sel(){var r=document.createRange();r.selectNodeContents($('#email'));var s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent=MSG[cur].sel}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel();
+  });
+
+  /* welcome window on desktop */
+  if(!mobile())setTimeout(function(){openWin('w-start')},500);
+})();
+</script>
+</body>
+</html>
