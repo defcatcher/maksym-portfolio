@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Video editor from Kyiv: Reels, Shorts, podcast clips, music videos, motion graphics.">
+<meta property="og:title" content="Maksym Oliinyk · Video Editor">
+<meta property="og:description" content="Reels, Shorts, podcast clips, music videos and motion graphics.">
+<meta property="og:image" content="../clip-vitsyk.jpg">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Maksym Oliinyk · Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editing-suite page — hero is a live timeline, works are "clips", prices read like an edit decision list */
+:root{
+  --bg:#eceef2; --panel:#f8f9fb; --ink:#14161c; --muted:#5d6270; --line:#d3d6de;
+  --accent:#4f4fd0; --accent-ink:#ffffff; --mango:#d98a1c; --teal:#14907d; --rose:#c24a7a;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111218; --panel:#191b23; --ink:#e9eaf1; --muted:#9a9fb0; --line:#2b2e3a;
+  --accent:#8b8bf3; --accent-ink:#111218; --mango:#f0a640; --teal:#3cc2ab; --rose:#e57aa6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111218; --panel:#191b23; --ink:#e9eaf1; --muted:#9a9fb0; --line:#2b2e3a;
+  --accent:#8b8bf3; --accent-ink:#111218; --mango:#f0a640; --teal:#3cc2ab; --rose:#e57aa6; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:88px;padding-block:20px 64px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mark{font-family:var(--display);font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;border-radius:2px;background:var(--accent);display:inline-block}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;background:var(--panel)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+
+.bar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:3px}
+.lang button{font-family:var(--mono);font-size:12px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{display:grid;gap:28px}
+.hero h1{font-size:clamp(40px,8.4vw,92px);line-height:.98;font-weight:800}
+.hero h1 span{color:var(--accent)}
+.lede{font-size:clamp(17px,2.1vw,20px);max-width:58ch;color:var(--ink)}
+.lede b{font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;
+  padding:12px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink);font-family:var(--body)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+
+/* timeline widget */
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;overflow:hidden}
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tc{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--mango);font-variant-numeric:tabular-nums}
+.tl-body{position:relative;display:grid;gap:6px}
+.ruler{height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%);border-bottom:1px solid var(--line)}
+.track{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center}
+.track > span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.lane{position:relative;height:30px;border-radius:4px;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:3px;font-family:var(--mono);font-size:11px;padding:0 6px;
+  display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:#fff}
+.c-a{background:var(--accent);color:var(--accent-ink)} .c-m{background:var(--mango);color:#1b1306} .c-t{background:var(--teal);color:#04201b} .c-r{background:var(--rose);color:#fff}
+.lane canvas{position:absolute;inset:0;width:100%;height:100%}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--mango);left:calc(34px + 8px);pointer-events:none}
+.playhead::before{content:"";position:absolute;top:-2px;left:-5px;border:6px solid transparent;border-top-color:var(--mango)}
+.beats{display:flex;justify-content:space-between;padding-left:42px}
+.beats i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.35;transition:opacity .1s,background .1s}
+.beats i.on{opacity:1;background:var(--mango)}
+
+/* path: chronological strip */
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.path::before{content:"";position:absolute;left:5px;right:0;top:5px;height:2px;background:var(--line)}
+.path li{position:relative;display:grid;gap:6px;padding:26px 16px 0 0;min-width:0}
+.path li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.path li.now::before{background:var(--mango);border-color:var(--mango);box-shadow:0 0 0 4px color-mix(in srgb,var(--mango) 25%,transparent)}
+.path .yr{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.path li.now .yr{color:var(--mango)}
+.path p{font-size:14px;color:var(--muted);max-width:26ch}
+@media (max-width:640px){
+  .path{grid-template-columns:1fr;gap:18px}
+  .path::before{left:5px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .path li{grid-template-columns:56px 1fr;align-items:baseline;padding:0 0 0 28px;gap:8px}
+  .path li::before{top:4px}
+  .path p{max-width:none}
+}
+
+/* sections */
+section{display:grid;gap:28px}
+.sec-head{display:grid;gap:8px}
+.sec-head h2{font-size:clamp(28px,4.4vw,44px);font-weight:700}
+
+/* feature: Вʼява */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vid{display:grid;gap:8px;min-width:0}
+.vid video{width:100%;max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--line);display:block}
+.vid figcaption{font-size:13px;color:var(--muted)}
+.feature-text{display:grid;gap:14px;min-width:0}
+.feature-text h3{font-size:26px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:12px;padding:4px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:0}
+.specs dt{color:var(--muted)} .specs dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* clip cards */
+.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);text-decoration:none;min-width:0;margin:0}
+.card.wide{grid-column:1/-1}
+.card video{width:100%;max-width:100%;display:block;object-fit:cover;background:var(--line)}
+.card .go{text-decoration:none}
+.card .go:hover{text-decoration:underline}
+.card:hover .poster{filter:saturate(1.2)}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#111 center/cover no-repeat}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;transition:background .2s}
+.yt:hover .play{background:rgba(0,0,0,.75)}
+.yt .play::before{content:"";margin-left:5px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{aspect-ratio:4/5;max-width:100%;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;transition:filter .2s}
+.poster.p1{background:radial-gradient(120% 90% at 20% 10%,#7a5cff 0%,transparent 60%),radial-gradient(90% 80% at 90% 90%,#ff5c8a 0%,transparent 55%),#1a1530}
+.poster.p2{background:radial-gradient(110% 80% at 85% 15%,#ffb347 0%,transparent 55%),radial-gradient(100% 90% at 10% 95%,#2bb39b 0%,transparent 55%),#191612}
+.poster.p3{background:radial-gradient(120% 90% at 10% 20%,#2f8cff 0%,transparent 55%),radial-gradient(90% 90% at 95% 80%,#f2c94c 0%,transparent 50%),#10161f}
+.poster .pt{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.05;text-wrap:balance}
+.poster .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;opacity:.85}
+.poster .play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);display:grid;place-items:center;align-self:flex-start}
+.poster .play::before{content:"";margin-left:4px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.card-body{padding:14px 16px 16px;display:grid;gap:8px;align-content:start}
+.card-body h3{font-size:17px;font-weight:700}
+.card-body .go{font-size:14px;font-weight:600;color:var(--accent)}
+
+/* prices: EDL */
+.edl{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:baseline;padding:16px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.row h3{font-family:var(--body);font-size:17px;font-weight:600;letter-spacing:0}
+.row p{color:var(--muted);font-size:14px}
+.row .price{font-family:var(--mono);font-weight:500;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.included{font-size:14px;color:var(--muted)}
+.offer{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 22px;border-radius:12px;
+  background:color-mix(in srgb,var(--mango) 16%,var(--panel));border:1px dashed var(--mango)}
+.offer h3{font-size:20px;font-weight:700}
+.offer .price{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--mango);white-space:nowrap}
+.offer p{font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;gap:8px;align-content:start;border-top:2px solid var(--ink);padding-top:14px;counter-increment:s;min-width:0}
+.steps li::before{content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.steps b{font-weight:600}
+.steps p{font-size:14px;color:var(--muted)}
+
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font-family:var(--mono);font-size:13px;padding:8px 12px;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(24px,5vw,48px);display:grid;gap:20px}
+.contact h2{font-size:clamp(28px,5vw,52px);font-weight:800}
+.contact p{max-width:52ch;opacity:.8}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mail code{font-family:var(--mono);font-size:clamp(16px,2.6vw,22px);padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);user-select:all;word-break:break-all}
+.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.copied{font-size:13px;opacity:.8;min-height:1.2em}
+footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{gap:64px}
+  .clips{grid-template-columns:1fr}
+  .poster{aspect-ratio:16/10}
+  .row{grid-template-columns:1fr auto;gap:4px 12px}
+  .row .n{display:none}
+  .offer{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <div class="mark"><i></i><span data-uk="Максим Олійник" data-ru="Максим Олейник">Maksym Oliinyk</span></div>
+    <div class="bar-right">
+      <span class="status" data-uk="Приймаю замовлення" data-ru="Принимаю заказы">Available for work</span>
+      <a class="status" href="../" data-uk="Версія-робочий стіл" data-ru="Версия-рабочий стол" style="text-decoration:none">Desktop version</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+        <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <p class="label" data-uk="Відеомонтаж · моушн · AI-відео · Київ" data-ru="Видеомонтаж · моушн · AI-видео · Киев">Video editing · motion · AI video · Kyiv</p>
+    <h1 data-uk="Монтую <span>в біт.</span><br>Тримаю увагу з першої секунди." data-ru="Монтирую <span>в бит.</span><br>Держу внимание с первой секунды.">Cut <span>on the beat.</span><br>Hold attention from second one.</h1>
+    <p class="lede" data-uk="Мені 18, монтую з 2016-го, а комерційно працюю з 2023-го: блогери, музиканти, бренди, концертні майданчики. З 2017-го пишу музику, тому <b>ритм, звук і темп</b> для мене головні інструменти, а не фон." data-ru="Мне 18, монтирую с 2016 года, а коммерчески работаю с 2023-го: блогеры, музыканты, бренды, концертные площадки. С 2017-го пишу музыку, поэтому <b>ритм, звук и темп</b> для меня главные инструменты, а не фон.">Editing since 2016, working commercially since 2023 for bloggers, musicians, brands and concert venues. I also make music, so <b>rhythm, sound and pacing</b> are my main tools, not an afterthought.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact" data-uk="Замовити монтаж" data-ru="Заказать монтаж">Hire me</a>
+      <a class="btn" href="#works" data-uk="Дивитись роботи" data-ru="Смотреть работы">See my work</a>
+    </div>
+
+    <div class="tl" aria-hidden="true">
+      <div class="tl-head">
+        <span class="label">Sequence 01 · 25 fps · 4:5</span>
+        <span class="tc" id="tc">00:00:00:00</span>
+      </div>
+      <div class="tl-body">
+        <div class="track"><span></span><div class="ruler"></div></div>
+        <div class="track"><span>V2</span><div class="lane">
+          <div class="clip c-r" style="left:6%;width:14%">titles</div>
+          <div class="clip c-a" style="left:44%;width:20%">motion</div>
+          <div class="clip c-r" style="left:78%;width:12%">CTA</div>
+        </div></div>
+        <div class="track"><span>V1</span><div class="lane">
+          <div class="clip c-m" style="left:0;width:17%">hook</div>
+          <div class="clip c-t" style="left:17.5%;width:22%">b-roll</div>
+          <div class="clip c-m" style="left:40%;width:27%">main</div>
+          <div class="clip c-t" style="left:67.5%;width:32.5%">outro</div>
+        </div></div>
+        <div class="track"><span>A1</span><div class="lane"><canvas id="wave"></canvas></div></div>
+        <div class="beats" id="beats"></div>
+        <div class="playhead" id="ph"></div>
+      </div>
+    </div>
+  </div>
+
+  <ol class="path" aria-label="Path">
+    <li><span class="yr">2016</span><p data-uk="Перший монтаж: власні YouTube-ролики" data-ru="Первый монтаж: собственные YouTube-ролики">First edits: my own YouTube videos</p></li>
+    <li><span class="yr">2017</span><p data-uk="Почав писати музику, звідси відчуття ритму" data-ru="Начал писать музыку, отсюда чувство ритма">Started making music, that's where the sense of rhythm comes from</p></li>
+    <li><span class="yr">2023</span><p data-uk="Перші комерційні замовлення: кліпи, анонси, реклама" data-ru="Первые коммерческие заказы: клипы, анонсы, реклама">First paid work: music videos, event promos, ads</p></li>
+    <li class="now"><span class="yr" data-uk="зараз" data-ru="сейчас">now</span><p data-uk="Беру проєкти напряму, без посередників" data-ru="Беру проекты напрямую, без посредников">Taking projects directly, no middlemen</p></li>
+  </ol>
+
+  <section id="works">
+    <div class="sec-head">
+      <p class="label" data-uk="Роботи" data-ru="Работы">Work</p>
+      <h2 data-uk="Що я вже зробив" data-ru="Что я уже сделал">Selected work</h2>
+    </div>
+
+    <div class="feature">
+      <div class="vids">
+        <figure class="vid" style="margin:0">
+          <video src="../vyava-1.mp4" poster="../vyava-1.jpg" muted loop playsinline autoplay controls preload="metadata"></video>
+          <figcaption data-uk="Ірина Білик · великий сольний концерт" data-ru="Ирина Билык · большой сольный концерт">Iryna Bilyk · big solo concert</figcaption>
+        </figure>
+        <figure class="vid" style="margin:0">
+          <video src="../vyava-2.mp4" poster="../vyava-2.jpg" muted loop playsinline autoplay controls preload="metadata"></video>
+          <figcaption data-uk="«Так а що ти?» · пре-паті" data-ru="«Так а що ти?» · пре-пати">"Tak a shcho ty?" · pre-party</figcaption>
+        </figure>
+      </div>
+      <div class="feature-text">
+        <p class="label" data-uk="Концертний простір Вʼява · ВДНГ" data-ru="Концертное пространство Вʼява · ВДНХ">Vyava concert venue · Kyiv</p>
+        <h3 data-uk="Анонси концертів" data-ru="Анонсы концертов">Concert promos</h3>
+        <p data-uk="Анімовані анонси для соцмереж Вʼяви: артист, дата, час і місце мають читатися з першого кадру, а рух і звук втримують глядача до кінця ролика." data-ru="Анимированные анонсы для соцсетей Вʼявы: артист, дата, время и место читаются с первого кадра, а движение и звук удерживают зрителя до конца ролика.">Animated promos for the venue's socials. Artist, date, time and place read from the very first frame, and the motion and sound keep people watching to the end.</p>
+        <dl class="specs">
+          <dt data-uk="Формат" data-ru="Формат">Format</dt><dd>4:5 · 1080×1350</dd>
+          <dt data-uk="Тривалість" data-ru="Длительность">Length</dt><dd>00:13</dd>
+          <dt data-uk="Задача" data-ru="Задача">Scope</dt><dd data-uk="моушн, типографіка, звук" data-ru="моушн, типографика, звук">motion, typography, sound</dd>
+        </dl>
+        <div class="tags"><span class="tag" data-uk="моушн-дизайн" data-ru="моушн-дизайн">motion design</span><span class="tag" data-uk="анонси" data-ru="анонсы">promos</span><span class="tag">Instagram</span></div>
+      </div>
+    </div>
+
+    <div class="feature" style="margin-top:40px">
+      <div class="vids">
+        <figure class="vid" style="margin:0">
+          <video src="../saas-vsl-subs.mp4" poster="../saas-vsl-subs.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:9/16"></video>
+          <figcaption data-uk="З субтитрами по словах" data-ru="С субтитрами по словам">With word-by-word subtitles</figcaption>
+        </figure>
+        <figure class="vid" style="margin:0">
+          <video src="../saas-vsl-clean.mp4" poster="../saas-vsl-clean.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:9/16"></video>
+          <figcaption data-uk="Чиста версія, без субтитрів" data-ru="Чистая версия, без субтитров">Clean cut, no subtitles</figcaption>
+        </figure>
+      </div>
+      <div class="feature-text">
+        <p class="label" data-uk="SaaS Navigator · VSL-відео" data-ru="SaaS Navigator · VSL-видео">SaaS Navigator · VSL video</p>
+        <h3 data-uk="Моушн-графіка поверх відео з ведучим" data-ru="Моушн-графика поверх видео с говорящей головой">Motion graphics over a talking head</h3>
+        <p data-uk="Графіка на відео фаундера: лічильники, чекліст, шкали прогресу з'являються точно на тих словах, які вони пояснюють. Нижче дві версії одного відео, показано по 26 секунд із повного ролика на 4 хвилини." data-ru="Графика поверх видео фаундера: счётчики, чеклист и шкалы прогресса появляются точно на тех словах, которые они поясняют. Ниже две версии одного видео, показано по 26 секунд из полного ролика на 4 минуты.">Graphics layered on a founder's talking-head video: counters, checklists and progress bars land exactly on the words they explain. Two cuts of the same video, 26 seconds each from the full 4-minute piece.</p>
+        <dl class="specs">
+          <dt data-uk="Формат" data-ru="Формат">Format</dt><dd>9:16 · 1080×1920</dd>
+          <dt data-uk="Тривалість" data-ru="Длительность">Length</dt><dd>04:14</dd>
+          <dt data-uk="Задача" data-ru="Задача">Scope</dt><dd data-uk="моушн-графіка, субтитри, звук" data-ru="моушн-графика, субтитры, звук">motion graphics, subtitles, sound</dd>
+        </dl>
+        <div class="tags"><span class="tag" data-uk="моушн-дизайн" data-ru="моушн-дизайн">motion design</span><span class="tag" data-uk="субтитри" data-ru="субтитры">subtitles</span><span class="tag">VSL</span></div>
+      </div>
+    </div>
+
+    <div class="clips">
+      <figure class="card wide">
+        <video src="../clip-vitsyk.mp4" poster="../clip-vitsyk.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:16/9"></video>
+        <figcaption class="card-body"><h3 data-uk="Міша Скорпіон × Віцик · кліп" data-ru="Миша Скорпион × Вицик · клип">Misha Skorpion × Vitsyk · music video</h3><div class="tags"><span class="tag" data-uk="композитинг" data-ru="композитинг">compositing</span><span class="tag">VFX</span></div><a class="go" href="https://www.instagram.com/reel/DG2ojnmKz0V/" target="_blank" rel="noopener" data-uk="Відкрити в Instagram ↗" data-ru="Открыть в Instagram ↗">Watch on Instagram ↗</a></figcaption>
+      </figure>
+      <figure class="card wide">
+        <button type="button" class="yt" data-id="1m0FfbCV7EQ" aria-label="Play: KYIVSTONER · "Alleys" · music video"><span class="play" aria-hidden="true"></span></button>
+        <figcaption class="card-body"><h3 data-uk="KYIVSTONER · «Аллеи» · кліп" data-ru="KYIVSTONER · «Аллеи» · клип">KYIVSTONER · "Alleys" · music video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: AI-артист, ротоскопінг" data-ru="Моя роль: AI-артист, ротоскопинг">My role: AI artist, rotoscoping</p><div class="tags"><span class="tag" data-uk="AI-артист" data-ru="AI-артист">AI artist</span><span class="tag" data-uk="ротоскопінг" data-ru="ротоскопинг">rotoscoping</span></div><a class="go" href="https://www.youtube.com/watch?v=1m0FfbCV7EQ" target="_blank" rel="noopener" data-uk="Відкрити на YouTube ↗" data-ru="Открыть на YouTube ↗">Watch on YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="card wide">
+        <button type="button" class="yt" data-id="RbL6soe3eRE" aria-label="Play: VASY · "FLEX" · official music video"><span class="play" aria-hidden="true"></span></button>
+        <figcaption class="card-body"><h3 data-uk="VASY · «FLEX» · офіційний кліп" data-ru="VASY · «FLEX» · официальный клип">VASY · "FLEX" · official music video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: AI-артист, композитинг" data-ru="Моя роль: AI-артист, композитинг">My role: AI artist, compositing</p><div class="tags"><span class="tag" data-uk="AI-артист" data-ru="AI-артист">AI artist</span><span class="tag" data-uk="композитинг" data-ru="композитинг">compositing</span></div><a class="go" href="https://www.youtube.com/watch?v=RbL6soe3eRE" target="_blank" rel="noopener" data-uk="Відкрити на YouTube ↗" data-ru="Открыть на YouTube ↗">Watch on YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="card wide">
+        <button type="button" class="yt" data-id="bMmYW1OAEsw" aria-label="Play: Edvan, Andro · "Iz-za nee" · music video"><span class="play" aria-hidden="true"></span></button>
+        <figcaption class="card-body"><h3 data-uk="Edvan, Andro · «Из-за неё» · кліп" data-ru="Edvan, Andro · «Из-за неё» · клип">Edvan, Andro · "Iz-za nee" · music video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: монтаж, субтитри" data-ru="Моя роль: монтаж, субтитры">My role: editing, subtitles</p><div class="tags"><span class="tag" data-uk="монтаж" data-ru="монтаж">editing</span><span class="tag" data-uk="субтитри" data-ru="субтитры">subtitles</span></div><a class="go" href="https://www.youtube.com/watch?v=bMmYW1OAEsw" target="_blank" rel="noopener" data-uk="Відкрити на YouTube ↗" data-ru="Открыть на YouTube ↗">Watch on YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="card wide">
+        <button type="button" class="yt" data-id="NRpsUBPulbY" aria-label="Play: Edvan · "Ty li?" · mood video"><span class="play" aria-hidden="true"></span></button>
+        <figcaption class="card-body"><h3 data-uk="Edvan · «Ты ли?» · mood-відео" data-ru="Edvan · «Ты ли?» · mood-видео">Edvan · "Ty li?" · mood video</h3><p class="role" style="margin:0 0 8px;font-size:14px;color:var(--muted)" data-uk="Моя роль: монтаж, субтитри" data-ru="Моя роль: монтаж, субтитры">My role: editing, subtitles</p><div class="tags"><span class="tag" data-uk="монтаж" data-ru="монтаж">editing</span><span class="tag" data-uk="субтитри" data-ru="субтитры">subtitles</span></div><a class="go" href="https://www.youtube.com/watch?v=NRpsUBPulbY" target="_blank" rel="noopener" data-uk="Відкрити на YouTube ↗" data-ru="Открыть на YouTube ↗">Watch on YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="card">
+        <video src="../clip-riad.mp4" poster="../clip-riad.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:1/1"></video>
+        <figcaption class="card-body"><h3 data-uk="Riad · кліп" data-ru="Riad · клип">Riad · music video</h3><div class="tags"><span class="tag" data-uk="стилізація" data-ru="стилизация">stylization</span><span class="tag" data-uk="композитинг" data-ru="композитинг">compositing</span></div><a class="go" href="https://www.instagram.com/p/DJ1HPKqqQRH/" target="_blank" rel="noopener" data-uk="Відкрити в Instagram ↗" data-ru="Открыть в Instagram ↗">Watch on Instagram ↗</a></figcaption>
+      </figure>
+      <figure class="card">
+        <video src="../clip-kalush.mp4" poster="../clip-kalush.jpg" muted loop playsinline autoplay controls preload="metadata" style="aspect-ratio:1/1"></video>
+        <figcaption class="card-body"><h3 data-uk="KALUSH × Харфанг · кліп" data-ru="KALUSH × Харфанг · клип">KALUSH × Kharfang · music video</h3><div class="tags"><span class="tag" data-uk="ретро-гейм стилізація" data-ru="ретро-гейм стилизация">retro game look</span><span class="tag" data-uk="моушн" data-ru="моушн">motion</span></div><a class="go" href="https://www.instagram.com/reel/DJ1HkF7PVjq/" target="_blank" rel="noopener" data-uk="Відкрити в Instagram ↗" data-ru="Открыть в Instagram ↗">Watch on Instagram ↗</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="sec-head">
+      <p class="label" data-uk="Послуги і ціни" data-ru="Услуги и цены">Services and rates</p>
+      <h2 data-uk="Що зроблю для вас" data-ru="Что сделаю для вас">What I can do for you</h2>
+    </div>
+    <div class="edl">
+      <div class="row"><span class="n mono">001</span><div><h3 data-uk="Рілс / TikTok / Shorts" data-ru="Рилс / TikTok / Shorts">Reels / TikTok / Shorts</h3><p data-uk="вертикальне відео до 60 секунд, ціна залежить від складності" data-ru="вертикальное видео до 60 секунд, цена зависит от сложности">vertical video up to 60 seconds, price depends on complexity</p></div><span class="price" data-uk="від 1 300 ₴" data-ru="от 1 300 ₴">from $30</span></div>
+      <div class="row"><span class="n mono">002</span><div><h3 data-uk="Пакет із 10 рілс" data-ru="Пакет из 10 рилс">Pack of 10 shorts</h3><p data-uk="$27 за ролик замість $30" data-ru="$27 за ролик вместо $30">$27 per video instead of $30</p></div><span class="price" data-uk="11 500 ₴" data-ru="11 500 ₴">$270</span></div>
+      <div class="row"><span class="n mono">003</span><div><h3 data-uk="Підкаст-кліпи" data-ru="Подкаст-клипы">Podcast clips</h3><p data-uk="вертикальні кліпи з довгих випусків, пакет із 10 за $130" data-ru="вертикальные клипы из длинных выпусков, пакет из 10 за $130">vertical clips from long episodes, $130 for a pack of 10</p></div><span class="price" data-uk="650 ₴ за кліп" data-ru="650 ₴ за клип">$15 per clip</span></div>
+      <div class="row"><span class="n mono">004</span><div><h3 data-uk="Монтаж YouTube-відео" data-ru="Монтаж YouTube-видео">YouTube video editing</h3><p data-uk="довгі ролики, подкасти, влоги, за хвилину готового відео" data-ru="длинные ролики, подкасты, влоги, за минуту готового видео">long-form, podcasts, vlogs, per minute of finished video</p></div><span class="price" data-uk="420 ₴ за хвилину" data-ru="420 ₴ за минуту">$10 per minute</span></div>
+      <div class="row"><span class="n mono">005</span><div><h3 data-uk="Моушн-графіка" data-ru="Моушн-графика">Motion graphics</h3><p data-uk="анімація лого, титри, анонси; великі проєкти за кошторисом" data-ru="анимация лого, титры, анонсы; большие проекты по смете">logo animation, titles, promos; bigger projects by estimate</p></div><span class="price" data-uk="від 3 400 ₴" data-ru="от 3 400 ₴">from $80</span></div>
+      <div class="row"><span class="n mono">006</span><div><h3 data-uk="AI-відео" data-ru="AI-видео">AI video</h3><p data-uk="Higgsfield, Seedance. Пакет із 5 за $200 ($40 за відео)" data-ru="Higgsfield, Seedance. Пакет из 5 за $200 ($40 за видео)">Higgsfield, Seedance. Pack of 5 for $200 ($40 each)</p></div><span class="price" data-uk="2 100 ₴ за відео" data-ru="2 100 ₴ за видео">$50 per video</span></div>
+      <div class="row"><span class="n mono">007</span><div><h3 data-uk="Музичні кліпи" data-ru="Музыкальные клипы">Music videos</h3><p data-uk="концепція, AI-візуал, композитинг, монтаж; остаточна ціна за кошторисом" data-ru="концепция, AI-визуал, композитинг, монтаж; итоговая цена по смете">concept, AI visuals, compositing, edit; final price by estimate</p></div><span class="price" data-uk="від 12 000 ₴" data-ru="от 12 000 ₴">from $300</span></div>
+    </div>
+    <p class="included" data-uk="У ціну входять субтитри, музика, саунд-дизайн і 2 раунди правок." data-ru="В цену входят субтитры, музыка, саунд-дизайн и 2 раунда правок.">Captions, music, sound design and 2 rounds of revisions are included.</p>
+    <div class="offer">
+      <div style="display:grid;gap:6px"><h3 data-uk="Тестовий рілс для перших трьох клієнтів" data-ru="Тестовый рилс для первых трёх клиентов">A test short for new clients</h3><p data-uk="Сподобається, то працюємо далі за звичайною ціною." data-ru="Понравится, продолжаем по обычной цене.">If you like it, we keep going at the regular rate.</p></div>
+      <span class="price" data-uk="250 ₴" data-ru="250 ₴">$6</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="label" data-uk="Як працюємо" data-ru="Как работаем">How it works</p>
+      <h2 data-uk="Від брифу до готового файлу" data-ru="От брифа до готового файла">From brief to final file</h2>
+    </div>
+    <ol class="steps">
+      <li><b data-uk="Пишете мені" data-ru="Пишете мне">You message me</b><p data-uk="Скидаєте приклади, які подобаються, і вихідники." data-ru="Присылаете примеры, которые нравятся, и исходники.">Send a few examples you like and your raw footage.</p></li>
+      <li><b data-uk="Домовляємось" data-ru="Договариваемся">We agree</b><p data-uk="Фіксуємо формат, ціну і дедлайн." data-ru="Фиксируем формат, цену и дедлайн.">Format, price and deadline, all set upfront.</p></li>
+      <li><b data-uk="Монтую" data-ru="Монтирую">I edit</b><p data-uk="Показую чорновий варіант, вносимо до двох раундів правок." data-ru="Показываю черновой вариант, вносим до двух раундов правок.">You get a first cut, then up to two rounds of revisions.</p></li>
+      <li><b data-uk="Віддаю файли" data-ru="Отдаю файлы">You get the files</b><p data-uk="Готові відео під Instagram, TikTok чи YouTube." data-ru="Готовые видео под Instagram, TikTok или YouTube.">Ready to post on Instagram, TikTok or YouTube.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><p class="label" data-uk="Інструменти" data-ru="Инструменты">Tools</p></div>
+    <div class="tools"><span>DaVinci Resolve</span><span>After Effects</span><span>Premiere Pro</span><span>Blender</span><span>CapCut</span><span>Higgsfield</span><span>Seedance</span></div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 data-uk="Є відео, яке треба змонтувати?" data-ru="Есть видео, которое нужно смонтировать?">Got a video that needs editing?</h2>
+    <p data-uk="Напишіть на пошту. Відповідаю протягом доби. Є зарядна станція, тож відключення світла на терміни не впливають." data-ru="Напишите на почту. Отвечаю в течение суток. Есть зарядная станция, так что отключения света на сроки не влияют.">Email me. I reply within a day. I have a backup power station, so blackouts don't affect deadlines.</p>
+    <div class="mail">
+      <code id="email">avoladevfx@zohomail.eu</code>
+      <button class="btn" id="copy" type="button" data-uk="Скопіювати" data-ru="Скопировать">Copy</button>
+      <a class="btn" href="mailto:avoladevfx@zohomail.eu" data-uk="Написати" data-ru="Написать">Email me</a>
+    </div>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </section>
+
+  <footer><span data-uk="Максим Олійник · відеомонтаж і моушн" data-ru="Максим Олейник · видеомонтаж и моушн">Maksym Oliinyk · video editing and motion</span><span class="mono" data-uk="Київ · 2026" data-ru="Киев · 2026">Kyiv, Ukraine · 2026</span></footer>
+</div>
+
+<script>
+(function(){
+  // language switch: English by default, Ukrainian for uk browsers, Russian for ru browsers, or ?lang=uk / ?lang=ru
+  var META={
+    en:{title:'Maksym Oliinyk · Video Editor',desc:'Video editor from Kyiv: Reels, Shorts, podcast clips, music videos, motion graphics.'},
+    uk:{title:'Максим Олійник · монтаж',desc:'Максим Олійник, відеомонтаж, моушн і AI-відео. Київ.'},
+    ru:{title:'Максим Олейник · монтаж',desc:'Максим Олейник, видеомонтаж, моушн и AI-видео. Киев.'}
+  };
+  var nodes=[].slice.call(document.querySelectorAll('[data-uk]'));
+  nodes.forEach(function(n){n.setAttribute('data-en',n.innerHTML)});
+  var lang='en';
+  function setLang(l){
+    lang=l;
+    nodes.forEach(function(n){n.innerHTML=n.getAttribute('data-'+l)});
+    document.documentElement.lang=l;
+    document.title=META[l].title;
+    var d=document.querySelector('meta[name=description]'); if(d) d.setAttribute('content',META[l].desc);
+    [].forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-lang')===l))});
+    document.getElementById('copied').textContent='';
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var q=(location.search.match(/[?&]lang=(en|uk|ru)/)||[])[1], saved=null;
+  try{saved=localStorage.getItem('lang')}catch(e){}
+  var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  var initial=q||saved||(/^uk/i.test(nav)?'uk':/^ru/i.test(nav)?'ru':'en');
+  if(initial!=='en') setLang(initial);
+  [].forEach.call(document.querySelectorAll('[data-set-lang]'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // waveform
+  var cv=document.getElementById('wave');
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  function draw(){
+    var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    cv.width=r.width*d;cv.height=r.height*d;var x=cv.getContext('2d');x.scale(d,d);
+    x.fillStyle=css('--teal');var n=Math.floor(r.width/3),h=r.height;
+    for(var i=0;i<n;i++){var t=i/n;var beat=Math.pow(Math.abs(Math.sin(t*Math.PI*16)),6);
+      var a=(0.18+0.55*beat+0.22*Math.abs(Math.sin(i*1.7)*Math.cos(i*.31)))*h*.9;
+      x.fillRect(i*3,(h-a)/2,2,a);}
+  }
+  draw();addEventListener('resize',draw);
+  if(window.matchMedia){matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw)}
+
+  // beats + playhead + timecode
+  var beats=document.getElementById('beats');for(var b=0;b<16;b++){beats.appendChild(document.createElement('i'))}
+  var dots=beats.children, ph=document.getElementById('ph'), tc=document.getElementById('tc');
+  var body=ph.parentElement, DUR=13.2*1000, start=performance.now();
+  function pad(n){return (n<10?'0':'')+n}
+  function frame(now){
+    var p=((now-start)%DUR)/DUR, w=body.clientWidth-42;
+    ph.style.transform='translateX('+(p*w)+'px)';
+    var s=p*13.2, f=Math.floor((s%1)*25);
+    tc.textContent='00:00:'+pad(Math.floor(s))+':'+pad(f);
+    var k=Math.floor(p*16);for(var i=0;i<dots.length;i++){dots[i].classList.toggle('on',i===k)}
+    requestAnimationFrame(frame);
+  }
+  if(!reduce){requestAnimationFrame(frame)}else{ph.style.transform='translateX(30%)';tc.textContent='00:00:03:12'}
+
+  // copy email
+  var MSG={en:{ok:'Copied.',sel:'Address selected, copy it manually.'},uk:{ok:'Скопійовано.',sel:'Адресу виділено, скопіюйте її вручну.'},ru:{ok:'Скопировано.',sel:'Адрес выделен, скопируйте его вручную.'}};
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=document.getElementById('email').textContent, out=document.getElementById('copied');
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent=MSG[lang].sel}
+    try{navigator.clipboard.writeText(t).then(function(){out.textContent=MSG[lang].ok},sel)}catch(e){sel()}
+  });
+})();
+</script>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('.yt[data-id]'),function(b){
+    var id=b.getAttribute('data-id'),u='https://i.ytimg.com/vi/'+id+'/';
+    var img=new Image();img.onload=function(){b.style.backgroundImage='url('+(img.naturalWidth>400?u+'maxresdefault.jpg':u+'hqdefault.jpg')+')'};
+    img.onerror=function(){b.style.backgroundImage='url('+u+'hqdefault.jpg)'};img.src=u+'maxresdefault.jpg';
+    b.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');
+      b.innerHTML='';b.appendChild(f);b.style.cursor='default';
+    },{once:true});
+  });
+})();
+</script>
+</body>
+</html>
