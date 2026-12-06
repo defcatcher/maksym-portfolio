@@ -54,6 +54,15 @@ a{color:var(--acc)}
 :root[data-theme=dark] .dk{background:linear-gradient(#e6e8f3,#bfc4dc)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 8px rgba(0,0,0,.4)}
 :root[data-theme=dark] .th{background-color:#2a2c3e}
 :root[data-theme=dark] .it:hover .th{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 3px #fff}
+
+.hero{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(640px,42vw);text-align:center;pointer-events:none;z-index:0}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,3vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-shadow:0 1px 14px rgba(255,255,255,.55)}
+:root[data-theme=dark] .hero h1{text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero p{margin:0;font-size:clamp(14px,1.3vw,18px);color:var(--mut);font-weight:500}
+.tgp{position:fixed;top:48px;right:20px;z-index:8400;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:linear-gradient(#35a6ee,#1d84d6);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 22px rgba(30,120,200,.4);transition:transform .18s var(--ease)}
+.tgp:hover{transform:translateY(-2px) scale(1.04)}
+.th.big{width:220px;height:124px}
+.th.big .pl{width:42px;height:42px;background-size:28px}
 /* dock */
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;padding:8px 12px;background:var(--dock);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border-radius:22px;box-shadow:0 8px 30px rgba(40,30,70,.2),inset 0 0 0 .5px rgba(255,255,255,.7);z-index:8500}
 .dk{width:50px;height:50px;border-radius:14px;border:0;display:grid;place-items:center;font-size:26px;cursor:pointer;text-decoration:none;position:relative;transform-origin:50% 100%;transition:transform 140ms var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(0,0,0,.15);color:inherit}
@@ -117,6 +126,13 @@ a{color:var(--acc)}
   .hint,.mb.nav{display:none}
   .desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;align-content:start;padding:14px 10px 110px;overflow:auto;-webkit-overflow-scrolling:touch}
   .it{position:static;transform:none;width:auto;display:flex;justify-content:center}
+  .hero{position:static;transform:none;width:auto;grid-column:1/-1;order:-3;text-align:left;padding:4px 6px 0}
+  .hero h1{font-size:25px}
+  .tgp{position:static;grid-column:1/-1;order:-2;justify-self:start;margin:0 6px 4px}
+  .th.big{width:200px;height:112px}
+  .it[data-id=showreel]{grid-column:1/-1;justify-content:flex-start;padding-left:6px}
+  .classic{white-space:nowrap;font-size:11px;padding:3px 4px}
+  .menubar .r{gap:2px}
   .it{min-width:0}
   .it .lab{max-width:100%}
   .th.w169{width:104px;height:58px}.th.sq{width:80px;height:80px}.th.p45{width:70px;height:88px}.th.v{width:54px;height:96px}
@@ -152,7 +168,10 @@ a{color:var(--acc)}
   </div>
 </div>
 
-<main class="desk" id="desk"></main>
+<main class="desk" id="desk">
+  <div class="hero"><h1 data-uk="Відеомонтаж для блогерів, музикантів і брендів" data-ru="Видеомонтаж для блогеров, музыкантов и брендов">Video editing for creators, musicians and brands</h1><p data-uk="Рілс, кліпи, подкасти, моушн і AI-відео. Київ." data-ru="Рилс, клипы, подкасты, моушн и AI-видео. Киев.">Reels, music videos, podcasts, motion and AI video. Kyiv.</p></div>
+  <a class="tgp" href="https://t.me/avolade" target="_blank" rel="noopener"><span>✈️</span> <span data-uk="Написати в Telegram" data-ru="Написать в Telegram">Message me on Telegram</span></a>
+</main>
 
 <nav class="dock" id="dock" aria-label="Dock">
   <button type="button" class="dk" data-open="w-works" data-i="w-works" style="background:#ffe1ea">🎬</button>
@@ -190,6 +209,7 @@ var STATIC="<section class=\"win p\" id=\"w-prices\" role=\"dialog\" aria-labell
 
   /* works */
   var W=[
+   {id:'showreel',cat:'s',shape:'big',x:50,y:58,t:['Showreel · 36 s','Шоурил · 36 с','Шоурил · 36 с'],r:['Best shots: music videos, promos, motion','Найкращі кадри: кліпи, анонси, моушн','Лучшие кадры: клипы, анонсы, моушн'],vid:'showreel.mp4',poster:'showreel.jpg',ar:'16/9',win:'m'},
    {id:'vitsyk',cat:'m',shape:'w169',x:11,y:15,t:['Misha Skorpion × Vitsyk','Міша Скорпіон × Віцик','Миша Скорпион × Вицик'],r:['compositing, VFX','композитинг, VFX','композитинг, VFX'],vid:'clip-vitsyk.mp4',poster:'clip-vitsyk.jpg',ar:'16/9',win:'m',link:['https://www.instagram.com/reel/DG2ojnmKz0V/','Instagram']},
    {id:'kyivstoner',cat:'m',shape:'w169',x:21,y:16,t:['KYIVSTONER · "Alleys"','KYIVSTONER · «Аллеи»','KYIVSTONER · «Аллеи»'],r:['AI artist, rotoscoping','AI-артист, ротоскопінг','AI-артист, ротоскопинг'],yt:'1m0FfbCV7EQ',win:'m',link:['https://www.youtube.com/watch?v=1m0FfbCV7EQ','YouTube']},
    {id:'vasy',cat:'m',shape:'w169',x:10,y:34,t:['VASY · "FLEX"','VASY · «FLEX»','VASY · «FLEX»'],r:['AI artist, compositing','AI-артист, композитинг','AI-артист, композитинг'],yt:'RbL6soe3eRE',win:'m',link:['https://www.youtube.com/watch?v=RbL6soe3eRE','YouTube']},
@@ -197,10 +217,10 @@ var STATIC="<section class=\"win p\" id=\"w-prices\" role=\"dialog\" aria-labell
    {id:'edvan2',cat:'m',shape:'w169',x:18,y:50,t:['Edvan · "Ty li?"','Edvan · «Ты ли?»','Edvan · «Ты ли?»'],r:['editing, subtitles','монтаж, субтитри','монтаж, субтитры'],yt:'NRpsUBPulbY',win:'m',link:['https://www.youtube.com/watch?v=NRpsUBPulbY','YouTube']},
    {id:'riad',cat:'m',shape:'sq',x:9.5,y:50.5,t:['Riad · music video','Riad · кліп','Riad · клип'],r:['stylization, compositing','стилізація, композитинг','стилизация, композитинг'],vid:'clip-riad.mp4',poster:'clip-riad.jpg',ar:'1/1',win:'q',link:['https://www.instagram.com/p/DJ1HPKqqQRH/','Instagram']},
    {id:'kalush',cat:'m',shape:'sq',x:8,y:67,t:['KALUSH × Kharfang','KALUSH × Харфанг','KALUSH × Харфанг'],r:['retro game look, motion','ретро-гейм стилізація, моушн','ретро-гейм стилизация, моушн'],vid:'clip-kalush.mp4',poster:'clip-kalush.jpg',ar:'1/1',win:'q',link:['https://www.instagram.com/reel/DJ1HkF7PVjq/','Instagram']},
-   {id:'vyava1',cat:'a',shape:'p45',x:49.5,y:33,t:['Iryna Bilyk · solo concert','Ірина Білик · сольний концерт','Ирина Билык · сольный концерт'],r:['concert promo for Vyava, motion and sound','анонс концерту для Вʼяви, моушн і звук','анонс концерта для Вʼявы, моушн и звук'],vid:'vyava-1.mp4',poster:'vyava-1.jpg',ar:'4/5',win:'p'},
-   {id:'vyava2',cat:'a',shape:'p45',x:50,y:10,t:['"Tak a sho ty?" · pre-party','«Так а шо ти?» · пре-паті','«Так а шо ти?» · пре-пати'],r:['promo for Vyava, motion and sound','анонс для Вʼяви, моушн і звук','анонс для Вʼявы, моушн и звук'],vid:'vyava-2.mp4',poster:'vyava-2.jpg',ar:'4/5',win:'p'},
-   {id:'saas1',cat:'a',shape:'v',x:57.5,y:13,t:['SaaS Navigator · VSL (subtitles)','SaaS Navigator · VSL (із субтитрами)','SaaS Navigator · VSL (с субтитрами)'],r:['motion graphics in a product sales video','моушн-графіка у відеопрезентації продукту','моушн-графика в видеопрезентации продукта'],vid:'saas-vsl-subs.mp4',poster:'saas-vsl-subs.jpg',ar:'9/16',win:'v'},
-   {id:'saas2',cat:'a',shape:'v',x:57.5,y:36,t:['SaaS Navigator · VSL (clean)','SaaS Navigator · VSL (без субтитрів)','SaaS Navigator · VSL (без субтитров)'],r:['the same video without subtitles','те саме відео без субтитрів','то же видео без субтитров'],vid:'saas-vsl-clean.mp4',poster:'saas-vsl-clean.jpg',ar:'9/16',win:'v'}
+   {id:'vyava1',cat:'a',shape:'p45',x:77,y:50,t:['Iryna Bilyk · solo concert','Ірина Білик · сольний концерт','Ирина Билык · сольный концерт'],r:['concert promo for Vyava, motion and sound','анонс концерту для Вʼяви, моушн і звук','анонс концерта для Вʼявы, моушн и звук'],vid:'vyava-1.mp4',poster:'vyava-1.jpg',ar:'4/5',win:'p'},
+   {id:'vyava2',cat:'a',shape:'p45',x:77,y:22,t:['"Tak a sho ty?" · pre-party','«Так а шо ти?» · пре-паті','«Так а шо ти?» · пре-пати'],r:['promo for Vyava, motion and sound','анонс для Вʼяви, моушн і звук','анонс для Вʼявы, моушн и звук'],vid:'vyava-2.mp4',poster:'vyava-2.jpg',ar:'4/5',win:'p'},
+   {id:'saas1',cat:'a',shape:'v',x:87,y:24,t:['SaaS Navigator · VSL (subtitles)','SaaS Navigator · VSL (із субтитрами)','SaaS Navigator · VSL (с субтитрами)'],r:['motion graphics in a product sales video','моушн-графіка у відеопрезентації продукту','моушн-графика в видеопрезентации продукта'],vid:'saas-vsl-subs.mp4',poster:'saas-vsl-subs.jpg',ar:'9/16',win:'v'},
+   {id:'saas2',cat:'a',shape:'v',x:87,y:52,t:['SaaS Navigator · VSL (clean)','SaaS Navigator · VSL (без субтитрів)','SaaS Navigator · VSL (без субтитров)'],r:['the same video without subtitles','те саме відео без субтитрів','то же видео без субтитров'],vid:'saas-vsl-clean.mp4',poster:'saas-vsl-clean.jpg',ar:'9/16',win:'v'}
   ];
   var F=[
    {id:'w-prices',x:78,y:76,e:'📄',bg:'#fff',n:1,b:2,t:['Prices.txt','Ціни.txt','Цены.txt'],s:['from $15','від 1 300 ₴','от $30'],ord:41},
@@ -219,7 +239,7 @@ var STATIC="<section class=\"win p\" id=\"w-prices\" role=\"dialog\" aria-labell
   }
   W.forEach(function(w,i){
     var h='<span class="th '+w.shape+'" data-th="'+w.id+'"><span class="pl"></span></span><span class="lab">'+L(w.t[0],w.t[1],w.t[2])+'</span>';
-    item(w.id,w.x,w.y,h,(w.cat==='m'?1:20)+i);
+    item(w.id,w.x,w.y,h,w.cat==='s'?-1:(w.cat==='m'?1:20)+i);
   });
   F.forEach(function(f){
     var h='<span class="fi" style="background:'+f.bg+'">'+f.e+(f.b?'<span class="bd">'+f.b+'</span>':'')+'</span><span class="lab">'+L(f.t[0],f.t[1],f.t[2])+(f.s?'<small>'+L(f.s[0],f.s[1],f.s[2])+'</small>':'')+'</span>';
