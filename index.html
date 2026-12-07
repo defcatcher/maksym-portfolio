@@ -230,7 +230,7 @@ var STATIC="<section class=\"win p\" id=\"w-prices\" role=\"dialog\" aria-labell
   var SEC={ord10:['1','Watch my work','Дивись роботи','Смотри работы'],ord30:['2','See prices','Дізнайся ціни','Узнай цены'],ord40:['3','Get in touch','Напиши мені','Напиши мне']};
 
   var desk=$('#desk'),wins=$('#wins'),pos={};
-  try{pos=JSON.parse(localStorage.getItem('os-pos')||'{}')}catch(e){}
+  try{pos=JSON.parse(localStorage.getItem('os-pos2')||'{}')}catch(e){}
   [[0,'ord10'],[40,'ord30'],[50,'ord40']].forEach(function(o){var h=document.createElement('h2');h.className='sec';h.style.order=o[0];var s=SEC[o[1]];h.innerHTML='<i>'+s[0]+'</i>'+L(s[1],s[2],s[3]);desk.appendChild(h)});
 
   function item(id,x,y,html,ord){
@@ -358,7 +358,7 @@ var STATIC="<section class=\"win p\" id=\"w-prices\" role=\"dialog\" aria-labell
     });
     function end(e){
       if(!down)return;down=false;b.classList.remove('drag');
-      if(moved){pos[id]=[parseFloat(b.style.left),parseFloat(b.style.top)];try{localStorage.setItem('os-pos',JSON.stringify(pos))}catch(x){}}
+      if(moved){pos[id]=[parseFloat(b.style.left),parseFloat(b.style.top)];try{localStorage.setItem('os-pos2',JSON.stringify(pos))}catch(x){}}
       else if(e.type==='pointerup'){b.dataset.h='1';open()}
     }
     b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
